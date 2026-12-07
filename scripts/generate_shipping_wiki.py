@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 generate_shipping_wiki.py — Shipping Industry Process Wiki generator
-Reference company: A.P. Moller-Maersk A/S
+Reference company: Alpha A/S
 Repo: https://github.com/ghatk047/shipping-wiki
 Pages: https://ghatk047.github.io/shipping-wiki/
 
@@ -44,7 +44,7 @@ BRANCH     = "main"
 PAGES_BASE = f"https://{REPO_OWNER}.github.io/{REPO_NAME}"
 GH_API     = f"https://api.github.com/repos/{REPO_OWNER}/{REPO_NAME}/contents"
 
-SITE_TITLE = "Maersk Shipping Process Wiki"
+SITE_TITLE = "Alpha Shipping Process Wiki"
 SITE_SUB   = "Ocean Container Shipping &amp; Integrated Logistics"
 
 OLLAMA_URL      = "http://localhost:11434"
@@ -159,7 +159,7 @@ TAXONOMY = [
     "Container Disposal and End-of-Life Management",
 ]),
 ("FF", "BK", "Freight Booking and Reservation", "freight-booking", [
-    "Spot Rate Quote and Online Booking on Maersk.com",
+    "Spot Rate Quote and Online Booking on alpha.example",
     "Contract Rate Application and Service Contract Management",
     "FCL Booking Confirmation and Vessel Slot Allocation",
     "LCL Booking, Consolidation Planning and CFS Coordination",
@@ -179,7 +179,7 @@ TAXONOMY = [
     "Switch Bill of Lading Processing",
 ]),
 ("FF", "TR", "Freight Tracking and Visibility", "freight-tracking", [
-    "Container Milestone Tracking via Maersk Track and Trace",
+    "Container Milestone Tracking via Alpha Track and Trace",
     "Vessel AIS and Port Arrival ETA Updates",
     "Exception Alert Management for Delays, Transshipments and Rollovers",
     "Cargo Availability Notification",
@@ -231,7 +231,7 @@ TAXONOMY = [
 ("SC", "LND", "Land Transport and Inland Logistics", "land-transport", [
     "Drayage and Port Pickup Coordination",
     "Over-the-Road Trucking and Carrier Management",
-    "Rail Intermodal Booking and BNSF and UP Coordination",
+    "Rail Intermodal Booking and Alpha West Rail and UP Coordination",
     "Last Mile Delivery Scheduling and Route Optimisation",
     "White Glove and Specialised Cargo Delivery Management",
     "Inland Container Depot Management",
@@ -284,7 +284,7 @@ TAXONOMY = [
     "FAK Rate Management",
     "Surcharge Administration for BAF, CAF, PSS and ECA",
     "Rate Filing and Regulatory Tariff Publication",
-    "Alliance Slot Cost Allocation under Gemini Cooperation",
+    "Alliance Slot Cost Allocation under Alpha Cooperation",
     "Low Sulphur Bunker Adjustment Factor Calculation",
     "Peak Season Surcharge and General Rate Increase Management",
 ]),
@@ -304,7 +304,7 @@ TAXONOMY = [
     "Key Account Management and Customer Review Meetings",
     "New Lane Development and Cargo Development",
     "Freight Forwarder Partnership and Volume Agreement",
-    "E-Commerce Customer Onboarding and Maersk.com API Integration",
+    "E-Commerce Customer Onboarding and alpha.example API Integration",
     "Sales Pipeline Management and Forecasting",
     "Tender Response and Win Loss Analysis",
 ]),
@@ -386,7 +386,7 @@ TAXONOMY = [
     "IT Service Desk and ITSM Operations",
     "Data Centre Operations and Disaster Recovery Management",
     "API Gateway and Integration Platform Management",
-    "Digital Customer Platform Administration for Maersk.com",
+    "Digital Customer Platform Administration for alpha.example",
 ]),
 ("IT", "CY", "Cybersecurity", "cybersecurity", [
     "Security Operations Centre Monitoring on Microsoft Sentinel",
@@ -439,7 +439,7 @@ TAXONOMY = [
     "ESG Rating Agency Response and Investor Disclosure",
 ]),
 ("IM", "IN", "Intermodal Operations", "intermodal-operations", [
-    "Port-to-Inland Rail Intermodal Booking with BNSF and Union Pacific",
+    "Port-to-Inland Rail Intermodal Booking with Alpha West Rail and Alpha",
     "Inland Container Depot Operations Management",
     "Drayage Carrier Management and Street Turn Optimisation",
     "US Customs Exam Coordination at Inland Port",
@@ -472,11 +472,11 @@ TAXONOMY = [
 
 EA_DIAGRAMS = [
     ("ea-01", "Shipping Enterprise System Landscape",
-     "Full Maersk technology stack across all 16 domains including SAP S/4HANA, Navis N4, Veson IMOS and Microsoft Azure"),
+     "Full Alpha technology stack across all 16 domains including SAP S/4HANA, Navis N4, Veson IMOS and Microsoft Azure"),
     ("ea-02", "Cargo Journey Data Flow",
      "Booking through B/L, stowage, vessel, terminal, customs and final delivery"),
     ("ea-03", "Terminal Operations Architecture",
-     "Gate, yard, crane and vessel flows across APM Terminals on Navis N4"),
+     "Gate, yard, crane and vessel flows across Alpha Terminals on Navis N4"),
     ("ea-04", "Integrated Logistics Platform Architecture",
      "Ocean, air via Senator, land via Pilot Freight and warehousing via LF Logistics convergence"),
     ("ea-05", "Customs and Trade Compliance Data Flow",
@@ -490,7 +490,7 @@ EA_DIAGRAMS = [
     ("ea-09", "Cybersecurity Architecture",
      "SOC and Azure Sentinel through OT security, vessel network segmentation and incident response"),
     ("ea-10", "Customer Digital Platform Architecture",
-     "Maersk.com through API layer, Salesforce, track and trace, ECO Delivery and billing"),
+     "alpha.example through API layer, Salesforce, track and trace, ECO Delivery and billing"),
 ]
 
 EA_DIR_SLUG = "ea-diagrams"
@@ -602,21 +602,21 @@ def log(msg, level="INFO"):
 # ─────────────────────────────────────────────────────────────────────────────
 
 SYSTEM_PROMPT_JSON = """You are a senior SAP consultant and maritime industry expert with deep knowledge of:
-- A.P. Moller-Maersk A/S operations across ocean shipping, logistics and terminal management
+- Alpha A/S operations across ocean shipping, logistics and terminal management
 - Global container shipping including alliances, vessel operations and port operations
 - Maritime regulation: IMO, SOLAS, MARPOL, ISM Code, MLC 2006, ISPS Code
-- The post-NotPetya IT transformation at Maersk on Microsoft Azure and SAP S/4HANA
+- The post-NotPetya IT transformation at Alpha on Microsoft Azure and SAP S/4HANA
 
-Key systems: SAP S/4HANA ERP, Navis N4 TOS at APM Terminals, Veson Nautical IMOS voyage
+Key systems: SAP S/4HANA ERP, Navis N4 TOS at Alpha Terminals, Veson Nautical IMOS voyage
 management, SHIPNET and Amos ABB planned maintenance, CargOPTIMIZER stowage planning,
-CargoSphere rate management, Salesforce CRM, Maersk.com digital booking platform,
+CargoSphere rate management, Salesforce CRM, alpha.example digital booking platform,
 Manhattan Associates WMS, Senator International TMS for air freight, Microsoft Azure,
 Power BI, Workday HCM for shore staff, COMPAS and OSCAR seafarer crewing, Synergi Life HSSE,
 MarineTraffic AIS vessel tracking, DNV and Lloyd's Register classification, Skuld P&I Club,
-Descartes and MIC Customs for customs brokerage, Maersk Remote Container Management.
+Descartes and MIC Customs for customs brokerage, Alpha Remote Container Management.
 
-Reference operation: Maersk Line, the ocean carrier arm of A.P. Moller-Maersk.
-Reference vessel: Triple-E class, 400m, 24,000 TEU, plus standard Maersk fleet.
+Reference operation: Alpha Line, the ocean carrier arm of Alpha.
+Reference vessel: Triple-E class, 400m, 24,000 TEU, plus standard Alpha fleet.
 
 Return ONLY valid JSON with no markdown fences, no preamble, no trailing text and
 absolutely no Mermaid or diagram syntax anywhere in the response."""
@@ -631,7 +631,7 @@ MERMAID_RULES = """MERMAID CRITICAL RULES (violations cause mmdc parse errors):
 SYSTEM_PROMPT = SYSTEM_PROMPT_JSON + "\n\n" + MERMAID_RULES
 
 JSON_SHAPE = """{
-  "description": "2-3 sentence operational description in the Maersk context",
+  "description": "2-3 sentence operational description in the Alpha context",
   "trigger": "what initiates this process",
   "outcome": "what successful completion produces",
   "l4_steps": [
@@ -658,7 +658,7 @@ CONTENT_RULES = """CONTENT RULES:
 - 10 to 12 l4_steps spread across 3 phases
 - At least 3 steps must be genuine decision points with decision_point Y
 - At least 2 steps must have exception Y
-- Real Maersk and maritime roles: Vessel Master, Chief Officer, Port Captain, Cargo Planner,
+- Real Alpha and maritime roles: Vessel Master, Chief Officer, Port Captain, Cargo Planner,
   Customs Broker, Freight Coordinator, Claims Handler, Operations Manager, Trade Lane Manager
 - 4 to 6 real systems per process
 - 4 to 6 KPIs with measurable targets
@@ -777,7 +777,7 @@ def generate_process_content(proc, attempt=0):
     """Ask Ollama for the process JSON. Falls back to the secondary model."""
     prompt = (
         f"{SYSTEM_PROMPT_JSON}\n\n"
-        f"Document this business process for A.P. Moller-Maersk:\n"
+        f"Document this business process for Alpha:\n"
         f"  Process ID : {proc['pid']}\n"
         f"  L1 Domain  : {proc['l1_name']}\n"
         f"  L2 Group   : {proc['l2_name']}\n"
@@ -813,7 +813,7 @@ def generate_process_mermaid(proc, data, attempt=0):
     )
     prompt = (
         f"{SYSTEM_PROMPT}\n\n"
-        f"Draw the BPMN process flow for Maersk process {proc['pid']} — {proc['name']}\n"
+        f"Draw the BPMN process flow for Alpha process {proc['pid']} — {proc['name']}\n"
         f"in the {proc['l1_name']} domain.\n\n"
         f"These are the L4 steps it must cover:\n{steps}\n\n"
         "STRUCTURE — copy this construct exactly. It is from a different industry, so take\n"
@@ -1207,9 +1207,9 @@ SYS_TAG_MAP = [
     ("manhattan",          "manhattan"),
     ("senator",            "senator"),
     ("pilot freight",      "pilot-fr"),
-    ("maersk.com",         "maersk-com"),
-    ("maersk spot",        "maersk-com"),
-    ("track and trace",    "maersk-com"),
+    ("alpha.example",         "alpha-com"),
+    ("alpha spot",        "alpha-com"),
+    ("track and trace",    "alpha-com"),
     ("navtor",             "navtor"),
     ("napa",               "navtor"),
     ("descartes",          "descartes"),
@@ -1579,7 +1579,7 @@ def build_home(tr):
     main = f"""      <div class="page-header">
         <h1>{SITE_TITLE}</h1>
         <p>End-to-end business process reference for ocean container shipping and integrated
-           logistics, modelled on A.P. Moller-Maersk &mdash; built for SAP consulting use cases.</p>
+           logistics, modelled on Alpha &mdash; for process reference.</p>
       </div>
 
       <div class="stats-bar">

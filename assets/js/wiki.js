@@ -1,4 +1,4 @@
-/* Maersk Shipping Process Wiki -- wiki.js */
+/* Alpha Shipping Process Wiki -- wiki.js */
 (function () {
   'use strict';
 

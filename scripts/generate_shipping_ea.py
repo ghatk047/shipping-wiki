@@ -31,7 +31,7 @@ from generate_shipping_wiki import (  # noqa: E402
 )
 
 EA_JSON_SHAPE = """{
-  "description": "3-4 sentence architecture description in the Maersk context",
+  "description": "3-4 sentence architecture description in the Alpha context",
   "systems": ["Navis N4", "SAP S/4HANA", "Microsoft Azure"],
   "layers": ["External Feeds", "Booking", "Operations Control", "Data"]
 }"""
@@ -79,7 +79,7 @@ flowchart TB
 def ea_prompt(ea_id, title, scope):
     return (
         f"{SYSTEM_PROMPT}\n\n"
-        f"Produce an enterprise architecture diagram for A.P. Moller-Maersk.\n"
+        f"Produce an enterprise architecture diagram for Alpha.\n"
         f"  Diagram ID : {ea_id.upper()}\n"
         f"  Title      : {title}\n"
         f"  Scope      : {scope}\n\n"
@@ -99,10 +99,10 @@ def ea_prompt(ea_id, title, scope):
         "- Intra-layer arrows go inside their subgraph. Cross-layer arrows go after the last\n"
         "  subgraph closes.\n"
         "- Finish with 5 to 7 classDef lines and matching class assignment lines. Use\n"
-        "  fill:#002b5c,color:#fff,stroke:#002b5c for the single most important Maersk system\n"
+        "  fill:#002b5c,color:#fff,stroke:#002b5c for the single most important Alpha system\n"
         "  and a lighter palette for the rest.\n"
         "- Use only real systems: Navis N4, SAP S/4HANA, Veson Nautical IMOS, CargOPTIMIZER,\n"
-        "  Maersk.com, CargoSphere, Salesforce, Manhattan WMS, Senator TMS, Descartes,\n"
+        "  alpha.example, CargoSphere, Salesforce, Manhattan WMS, Senator TMS, Descartes,\n"
         "  MIC Customs, Remote Container Management, NavTOR, SHIPNET Amos, COMPAS, Synergi\n"
         "  Life, Workday, Microsoft Azure, Power BI, MarineTraffic AIS, port community\n"
         "  systems, customs authority systems, alliance partner systems.\n"
@@ -116,7 +116,7 @@ def generate_ea(ea_id, title, scope):
     """Call 1 — narrative and systems only."""
     prompt = (
         f"{SYSTEM_PROMPT_JSON}\n\n"
-        f"Describe the enterprise architecture for A.P. Moller-Maersk.\n"
+        f"Describe the enterprise architecture for Alpha.\n"
         f"  Diagram ID : {ea_id.upper()}\n  Title : {title}\n  Scope : {scope}\n\n"
         "Name 8 to 12 real systems that appear in this architecture.\n"
         "Do NOT include a mermaid field — the diagram is requested separately.\n\n"
@@ -273,7 +273,7 @@ def build_ea_index():
     main = f"""      <div class="page-header">
         <div class="breadcrumb"><a href="{prefix(DEPTH_EA_IDX)}index.html">Home</a></div>
         <h1>&#x1F5FA; Enterprise Architecture</h1>
-        <p>System landscape and data flow diagrams for the Maersk ocean, logistics and
+        <p>System landscape and data flow diagrams for the Alpha ocean, logistics and
            terminal estate. Every diagram renders at 4K &mdash; click to zoom.</p>
       </div>
       <div class="ea-grid">
