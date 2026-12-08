@@ -1,4 +1,4 @@
-/* Maersk Shipping Process Wiki — wiki.css */
+/* Alpha Shipping Process Wiki — wiki.css */
 :root {
   --navy:   #002b5c;
   --red:    #0f7ea8;
@@ -237,11 +237,11 @@ a:hover { text-decoration: underline; }
 .manhattan  { background:#fdf4ff; color:#7e22ce; }   /* Manhattan WMS */
 .senator    { background:#fce7f3; color:#9d174d; }   /* Senator International TMS */
 .pilot-fr   { background:#fff1f2; color:#9f1239; }   /* Pilot Freight Services */
-.maersk-com { background:#002b5c; color:#ffffff; }   /* Maersk.com Platform */
+.alpha-com { background:#002b5c; color:#ffffff; }   /* alpha.example Platform */
 .navtor     { background:#f0f9ff; color:#075985; }   /* NavTOR Route Optimisation */
 .descartes  { background:#f5f3ff; color:#4c1d95; }   /* Descartes Customs */
 .powerbi    { background:#fff1f2; color:#881337; }   /* Power BI */
-.rcm        { background:#d1fae5; color:#065f46; }   /* Maersk RCM reefer tracking */
+.rcm        { background:#d1fae5; color:#065f46; }   /* Alpha RCM reefer tracking */
 .synergi    { background:#fef9c3; color:#713f12; }   /* Synergi Life HSSE */
 .compas     { background:#f3e8ff; color:#4c1d95; }   /* COMPAS Crewing */
 .ecdis      { background:#ecfdf5; color:#065f46; }   /* ECDIS Chart Systems */
