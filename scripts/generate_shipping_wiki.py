@@ -773,6 +773,29 @@ def extract_json(raw, required=None):
     return best
 
 
+def coerce_str_list(value):
+    """Model output for kpis/risks/systems should be a flat list of strings.
+    Qwen sometimes returns a list of dicts instead — e.g. [{"metric": "...",
+    "target": "..."}] — which crashes any downstream " | ".join(). Flatten
+    whatever comes back into readable strings so no consumer has to guard
+    against the shape itself.
+    """
+    if not value:
+        return []
+    out = []
+    for item in value:
+        if isinstance(item, str):
+            s = item.strip()
+        elif isinstance(item, dict):
+            parts = [str(v).strip() for v in item.values() if v not in (None, "")]
+            s = " — ".join(parts) if parts else ""
+        else:
+            s = str(item).strip()
+        if s:
+            out.append(s)
+    return out
+
+
 def generate_process_content(proc, attempt=0):
     """Ask Ollama for the process JSON. Falls back to the secondary model."""
     prompt = (
@@ -792,9 +815,9 @@ def generate_process_content(proc, attempt=0):
             if not data:
                 dump_raw(f"{proc['pid']}-json-{i+1}", raw)
             if data and data.get("l4_steps"):
-                data.setdefault("systems", [])
-                data.setdefault("kpis", [])
-                data.setdefault("risks", [])
+                data["systems"] = coerce_str_list(data.get("systems"))
+                data["kpis"]    = coerce_str_list(data.get("kpis"))
+                data["risks"]   = coerce_str_list(data.get("risks"))
                 return data
             log(f"{proc['pid']}: unusable JSON from {model} (try {i+1}/3)", "WARN")
         except Exception as exc:
